@@ -1,0 +1,1 @@
+# dopplerhq-secrets-fetch-action
