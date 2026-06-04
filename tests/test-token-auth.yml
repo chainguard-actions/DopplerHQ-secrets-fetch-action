@@ -1,8 +1,8 @@
-name: Test token auth with doppler-token, doppler-project, doppler-config, inject-env-vars
+name: Test token auth method
 on:
   workflow_dispatch:
 jobs:
-  test-token-auth:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -11,20 +11,19 @@ jobs:
         continue-on-error: true
         with:
           auth-method: token
-          doppler-token: dp.st.fake_token_for_testing_only
+          doppler-token: dp.st.fake_token_for_testing
           doppler-project: my-project
           doppler-config: prd
           inject-env-vars: "true"
           doppler-api-domain: api.doppler.com
-      - name: Assert action ran (expected to fail with auth error, not input error)
+      - name: Assert action ran (expected failure with fake token)
         env:
           OUTCOME: ${{ steps.action.outcome }}
         run: |
           echo "outcome: $OUTCOME"
-          # The action should fail because the token is invalid, not because of missing inputs
-          # We accept either 'failure' (bad token rejected by API) or 'success' (unlikely without real creds)
-          if [ "$OUTCOME" = "skipped" ]; then
-            echo "FAIL: action was skipped unexpectedly"
+          if [ "$OUTCOME" = "success" ] || [ "$OUTCOME" = "failure" ]; then
+            echo "PASS: action ran with expected outcome ($OUTCOME)"
+          else
+            echo "FAIL: unexpected outcome '$OUTCOME'"
             exit 1
           fi
-          echo "PASS: action ran with outcome=$OUTCOME (failure expected due to invalid token)"
