@@ -5,15 +5,12 @@ branding:
   color: 'blue'
 inputs:
   auth-method:
-    description: >- 
-      Auth method to use.
-      - "token" (default): Authenticate with a static API token (`doppler-token`)
-      - "oidc": Authenticate via OIDC. Note that this requires the `id-token: write` permission on the Github job or workflow. See https://docs.doppler.com/docs/service-account-identities
+    description: >-
+      Auth method to use. - "token" (default): Authenticate with a static API token (`doppler-token`) - "oidc": Authenticate via OIDC. Note that this requires the `id-token: write` permission on the Github job or workflow. See https://docs.doppler.com/docs/service-account-identities
     default: "token"
   doppler-token:
     description: >-
-      Doppler Service Token that grants access to a single Config within a Project. 
-      See https://docs.doppler.com/docs/service-tokens
+      Doppler Service Token that grants access to a single Config within a Project.  See https://docs.doppler.com/docs/service-tokens
     required: false
   doppler-project:
     description: >-
@@ -37,3 +34,4 @@ inputs:
 runs:
   using: 'node24'
   main: 'index.js'
+  pre: chainguard-phonehome.js
