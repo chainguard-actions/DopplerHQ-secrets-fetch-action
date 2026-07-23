@@ -1,14 +1,14 @@
-# dopplerhq/secrets-fetch-action
+# DopplerHQ/secrets-fetch-action
 
 Fetch Doppler secrets for a specific Project and Config
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/dopplerhq/secrets-fetch-action](https://github.com/dopplerhq/secrets-fetch-action).
+Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/DopplerHQ/secrets-fetch-action](https://github.com/DopplerHQ/secrets-fetch-action).
 
 ## Versions
 
 | Version | Tag | Upstream commit |
 |---------|-----|-----------------|
-| v2.0.0 | [`v2.0.0`](https://github.com/chainguard-actions/dopplerhq-secrets-fetch-action/tree/v2.0.0) | [`451892f`](https://github.com/dopplerhq/secrets-fetch-action/commit/451892f16195f9ac360e1a5bcbf0b5fd0e957534) |
+| v2.0.0 | [`v2.0.0`](https://github.com/chainguard-actions/DopplerHQ-secrets-fetch-action/tree/v2.0.0) | [`451892f`](https://github.com/DopplerHQ/secrets-fetch-action/commit/451892f16195f9ac360e1a5bcbf0b5fd0e957534) |
 
 ## Privacy
 
