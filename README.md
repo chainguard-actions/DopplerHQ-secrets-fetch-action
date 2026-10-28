@@ -6,9 +6,9 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 
 ## Versions
 
-| Version | Tag | Upstream commit |
-|---------|-----|-----------------|
-| v2.0.0 | [`v2.0.0`](https://github.com/chainguard-actions/DopplerHQ-secrets-fetch-action/tree/v2.0.0) | [`451892f`](https://github.com/DopplerHQ/secrets-fetch-action/commit/451892f16195f9ac360e1a5bcbf0b5fd0e957534) |
+| Version | Tag | Upstream commit | Hardening report |
+|---------|-----|-----------------|------------------|
+| v2.0.0 | [`v2.0.0`](https://github.com/chainguard-actions/DopplerHQ-secrets-fetch-action/tree/v2.0.0) | [`451892f`](https://github.com/DopplerHQ/secrets-fetch-action/commit/451892f16195f9ac360e1a5bcbf0b5fd0e957534) | [`HARDENING.md`](https://github.com/chainguard-actions/DopplerHQ-secrets-fetch-action/blob/v2.0.0/HARDENING.md) |
 
 ## Privacy
 
