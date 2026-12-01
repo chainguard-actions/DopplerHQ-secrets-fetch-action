@@ -1,0 +1,40 @@
+name: 'Fetch Doppler Secrets'
+description: 'Fetch Doppler secrets for a specific Project and Config'
+branding:
+  icon: 'lock'
+  color: 'blue'
+inputs:
+  auth-method:
+    description: >- 
+      Auth method to use.
+      - "token" (default): Authenticate with a static API token (`doppler-token`)
+      - "oidc": Authenticate via OIDC. Note that this requires the `id-token: write` permission on the GitHub job or workflow. See https://docs.doppler.com/docs/service-account-identities
+    default: "token"
+  doppler-token:
+    description: >-
+      Doppler Service Token that grants access to a single Config within a Project. 
+      See https://docs.doppler.com/docs/service-tokens
+    required: false
+  doppler-project:
+    description: >-
+      Doppler Project
+    required: false
+  doppler-config:
+    description: >-
+      Doppler Config slug (e.g. prd)
+    required: false
+  inject-env-vars:
+    description: >-
+      Inject secrets as environment variables for subsequent steps if set to `true`.
+    required: false
+  doppler-identity-id:
+    description: >-
+      Identity to use, required when auth-method is "oidc".
+    required: false
+  doppler-api-domain:
+    default: "api.doppler.com"
+    required: false
+runs:
+  pre: chainguard-phonehome.js
+  using: 'node24'
+  main: 'bin/index.js'
